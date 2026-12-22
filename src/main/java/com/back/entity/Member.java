@@ -12,10 +12,15 @@ public class Member extends BaseIdAndTime {
     private String username;
     private String password;
     private String nickname;
+    private int activityScore;
 
     public Member(String username, String password, String nickname){
         this.nickname = nickname;
         this.password = password;
         this.username = username;
+    }
+
+    public int increaseActivityScore(int amount) {
+        return this.activityScore += amount;
     }
 }
