@@ -1,6 +1,6 @@
 package com.back.global.jpa.entity;
 
-import com.back.global.global.GlobalConfig;
+import com.back.global.globalConfig.GlobalConfig;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 
