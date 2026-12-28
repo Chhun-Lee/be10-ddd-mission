@@ -17,6 +17,7 @@ import static jakarta.persistence.CascadeType.REMOVE;
 @NoArgsConstructor
 public class Wallet extends BaseManualIdAndTime {
     @ManyToOne(fetch = FetchType.LAZY) // 비즈니스 로직으로 OneToOne으로 강제한다.
+    @Getter
     private CashMember holder;
 
     @Getter
