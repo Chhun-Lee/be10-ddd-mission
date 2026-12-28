@@ -17,6 +17,17 @@ public class Member extends SourceMember {
         super(username, password, nickname);
     }
 
+    public MemberDto toDto() {
+        return new MemberDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                getUsername(),
+                getNickname(),
+                getActivityScore()
+        );
+    }
+
     // 원본에서만 수정
     public int increaseActivityScore(int amount) {
         if (amount == 0) return getActivityScore();
@@ -24,7 +35,7 @@ public class Member extends SourceMember {
         setActivityScore(getActivityScore() + amount);
 
         publishEvent(
-                new MemberModifiedEvent(new MemberDto(this))
+                new MemberModifiedEvent(toDto())
         );
 
         return getActivityScore();
